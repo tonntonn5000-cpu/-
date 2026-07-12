@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>デュエマトリガー確率計算</title>
+</head>
+<body>
+
+<h1>トリガー確率計算機</h1>
+
+<h3>注意</h3>
+
+<p>・計算結果の少数第2位以下は四捨五入してます。<br>・少数を入力した場合は小数点以下を切り捨てて計算します。</p>
+
+    <br>
+
+<div>
+    <p>非公開領域に残っているトリガーの枚数</p>
+        <input type = "number" value = 0 min = 0 id = "trigger">
+</div>
+
+<div>
+    <p>非公開領域の枚数</p>
+    <input type = "number" value = 35 min = 0 id = "private">
+</div>
+
+    
+<div>
+    <p>シールドをブレイクする枚数</p>
+    <input type= "number" value = 5 min = 0 id = "shield">
+</div>
+    
+    <div><input type = "button" value = "計算" id = "btn"></div>
+
+<label>1枚以上トリガーを踏む確率は<input type = "text" id = "result" style = "width: 50px; height: 20px; background-color: white; color: black;" disabled><label>
+    
+        <br>
+
+<p>※非公開領域...まだ見えていないゾーンのこと。山札、シールド、封印。</p>  
+</body> 
+
+
+<script>
+
+const btn = document.getElementById("btn");
+
+btn.addEventListener("click", function() {
+    
+
+        const private = Math.floor(document.getElementById("private").value);
+        const shield = Math.floor(document.getElementById("shield").value);
+        const trigger = private - Math.floor(document.getElementById("trigger").value);
+    
+        console.log(trigger, private, shield); 
+  
+    let pri_per = 1;
+    let tri_per = 1;
+
+    
+    if (private > 0) {    
+        
+        for (let count = private; count > private - shield; count--) {
+        pri_per = pri_per * count;
+            
+            }     
+
+         console.log(pri_per);
+
+        }
+
+    
+    if (trigger > 0) {
+
+        for (let num = trigger; num > trigger - shield; num--) {
+            
+            tri_per = tri_per * num;
+
+            }
+
+        }
+    
+console.log(1 - tri_per / pri_per);
+
+    const a = Math.floor((1 - tri_per / pri_per) * 1000);
+    const result = a / 10;
+
+    console.log(result);
+
+    let text = document.getElementById("result");
+
+    if (a > 0){
+
+    text.value = "約" + result + "%";
+}
+    
+
+}, false);
+ 
+</script>
+        
+</html>
